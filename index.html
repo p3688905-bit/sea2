@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>張岱〈海志〉解讀（下）數位導讀</title>
+    <!-- 引入 Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #8c7b75; /* 類似古書紙張的深褐色 */
+            --accent-color: #bfae9e; 
+            --highlight-bg: #fef9c3; /* 螢光筆效果 */
+            --text-main: #2c3e50;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #fdfbf7; /* 米色背景 */
+            color: var(--text-main);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .classic-text {
+            font-family: 'Noto Serif TC', serif;
+        }
+
+        /* 側邊導覽 */
+        .sidebar-link {
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        .sidebar-link:hover, .sidebar-link.active {
+            background-color: #eceadd;
+            border-left-color: #5d4037;
+            color: #5d4037;
+            font-weight: bold;
+        }
+
+        /* 原文樣式 */
+        .original-text-box {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23dcd6cc' fill-opacity='0.4' fill-rule='evenodd'/%3E%3C/svg%3E");
+            border-left: 5px solid #8c7b75;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .interactive-word {
+            background-color: var(--highlight-bg);
+            border-bottom: 2px dotted #8c7b75;
+            cursor: pointer;
+            padding: 0 2px;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .interactive-word:hover {
+            background-color: #fde047;
+            color: #000;
+        }
+
+        /* 彈出視窗動畫 */
+        .modal-overlay {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* 展開收合動畫 */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .accordion-content.open {
+            max-height: 500px; /* 足夠大的數值 */
+        }
+
+        /* Card Style */
+        .info-card {
+            background-color: #fcf8f2;
+            border: 1px solid #efe8da;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+        }
+
+    </style>
+</head>
+<body class="flex flex-col md:flex-row min-h-screen">
+
+    <!-- Mobile Header -->
+    <div class="md:hidden bg-[#5d4037] text-[#fdfbf7] p-4 sticky top-0 z-50 flex justify-between items-center shadow-md">
+        <h1 class="text-xl font-bold font-serif">張岱〈海志〉（下）</h1>
+        <button id="menu-btn" class="text-2xl"><i class="fas fa-bars"></i></button>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <nav id="sidebar" class="bg-[#f5f2e9] w-full md:w-64 flex-shrink-0 border-r border-[#e0dcd0] fixed md:sticky top-12 md:top-0 h-screen overflow-y-auto transform -translate-x-full md:translate-x-0 transition-transform duration-300 z-40 pt-4 md:pt-8">
+        <div class="px-6 mb-8 hidden md:block">
+            <h1 class="text-2xl font-bold text-[#5d4037] font-serif border-b-2 border-[#5d4037] pb-2">張岱〈海志〉</h1>
+            <p class="text-sm text-gray-500 mt-1">互動導讀（下）</p>
+        </div>
+        <ul class="space-y-1">
+            <li><a href="#intro" class="sidebar-link block px-6 py-3 text-gray-700">導讀與背景</a></li>
+            <li><a href="#para1" class="sidebar-link block px-6 py-3 text-gray-700">第一段：千步沙</a></li>
+            <li><a href="#para2" class="sidebar-link block px-6 py-3 text-gray-700">第二段：前後寺之別</a></li>
+            <li><a href="#para3" class="sidebar-link block px-6 py-3 text-gray-700">第三段：饑飽嶺殺戮</a></li>
+            <li><a href="#para4" class="sidebar-link block px-6 py-3 text-gray-700">第四段：梵音洞奇觀</a></li>
+            <li><a href="#para5" class="sidebar-link block px-6 py-3 text-gray-700">第五段：東望諸島</a></li>
+            <li><a href="#analysis" class="sidebar-link block px-6 py-3 text-gray-700">深度解讀與觀點</a></li>
+            <li><a href="#context" class="sidebar-link block px-6 py-3 text-gray-700">文學背景與補充</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-4 md:p-10 max-w-5xl mx-auto w-full">
+        
+        <!-- Intro Section -->
+        <section id="intro" class="mb-16 scroll-mt-24">
+            <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-200">
+                <h2 class="text-3xl font-bold text-[#5d4037] mb-6 font-serif">全篇重點回顧</h2>
+                
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-3 border-l-4 border-[#8c7b75] pl-3">核心衝突：饑飽嶺</h3>
+                        <p class="text-gray-700 leading-relaxed mb-4">
+                            描寫普陀山下之饑飽嶺，因附近釣船大肆捕魚，漁民在素有「海上仙山」之稱的佛國之地大肆殺戮，清靜法海無奈盡被魚腥。張岱在懸念與懷疑之餘，深感遺憾！
+                        </p>
+                        <h3 class="text-xl font-semibold mb-3 border-l-4 border-[#8c7b75] pl-3">寫作特色</h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            〈海志〉不只志海，普陀簇居山窟之中，水不離山，山海一體。張岱並非單純介紹景物，而是穿插諸事，隨行蹤推移分散記載，書寫個人對地理環境之關照與認知，真實反映明朝末期民間宗教與百姓心態，充分展現其慈悲為懷之思想感情。
+                        </p>
+                    </div>
+
+                    <!-- Cultural Background Card -->
+                    <div class="info-card">
+                        <h3 class="text-xl font-semibold mb-4 text-[#8c7b75] font-serif flex items-center">
+                            <i class="fas fa-praying-hands mr-2"></i> 信仰背景與出行
+                        </h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-2">張岱的動機</h4>
+                                <ul class="list-disc list-inside space-y-2 text-gray-700 text-sm">
+                                    <li><strong>時間：</strong>崇禎十一年（1638）。</li>
+                                    <li><strong>緣由：</strong>受母親信仰觀音影響，帶著母親的心願前往。</li>
+                                    <li><strong>心態：</strong>既是還願的信徒，也是理性的知識分子。</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-2">明代舟山觀音信仰</h4>
+                                <ul class="list-disc list-inside space-y-2 text-gray-700 text-sm">
+                                    <li><strong>地位：</strong>獲帝王支持崇奉，舟山地區信仰達高峰。</li>
+                                    <li><strong>三大香會期：</strong>
+                                        <ul class="ml-6 list-circle mt-1 text-gray-600">
+                                            <li>二月十九：<span class="bg-yellow-100 px-1 rounded">誕辰日</span></li>
+                                            <li>六月十九：<span class="bg-yellow-100 px-1 rounded">出家日</span></li>
+                                            <li>九月十九：<span class="bg-yellow-100 px-1 rounded">得道日</span></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Paragraph 1 -->
+        <section id="para1" class="mb-16 scroll-mt-24">
+            <div class="flex items-center mb-4">
+                <span class="bg-[#5d4037] text-white px-3 py-1 rounded text-sm mr-3">第一段</span>
+                <h2 class="text-2xl font-bold text-gray-800 font-serif">千步沙：海之呼吸</h2>
+            </div>
+
+            <!-- Original Text -->
+            <div class="original-text-box mb-6">
+                <p class="text-xl leading-loose classic-text">
+                    <span class="interactive-word" data-meaning="用竹子編成的轎子。" data-pron="ㄙㄨㄣˇ ㄩˊ">筍輿</span>至，從北走過嶺，至<span class="interactive-word" data-meaning="在普陀山的東部海岸，南起幾寶嶺北，東北至望海亭。因其長度近千步而得名。" data-pron="">千步沙</span>，沙至鎮海寺約有千步，故名。海水<span class="interactive-word" data-meaning="蕩除洗滌。這裡指海水將沙子不斷淘洗的過程。" data-pron="ㄊㄠˊ ㄊㄞˋ">淘汰</span>，沙作紫金色，日照之有芒。是沙步為東洋大海之沖，不問潮之上下，水輒一噴一<span class="interactive-word" data-meaning="引入、收取。" data-pron="ㄒㄧ">噏</span>。余細候之，似與人之呼吸相應，無晝無夜，不疾不徐，其殆海之<span class="interactive-word" data-meaning="消長變化。" data-pron="">消息</span>於是也。
+                </p>
+                <div class="mt-2 text-sm text-gray-500 text-right"><i class="fas fa-hand-pointer mr-1"></i>點擊黃底字詞查看解釋</div>
+            </div>
+
+            <!-- Image Placeholder -->
+            <div class="w-full h-48 bg-gray-200 rounded-lg flex items-center justify-center mb-6 overflow-hidden relative group">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="千步沙示意圖" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition duration-500">
+                <div class="absolute bottom-2 right-2 bg-black bg-opacity-50 text-white text-xs px-2 py-1 rounded">千步沙示意圖</div>
+            </div>
+
+            <!-- Translation Toggle -->
+            <div class="border border-gray-300 rounded-lg overflow-hidden">
+                <button class="w-full bg-gray-100 p-4 text-left font-bold flex justify-between items-center hover:bg-gray-200 transition" onclick="toggleAccordion('trans1')">
+                    <span><i class="fas fa-language mr-2 text-[#5d4037]"></i>白話語譯</span>
+                    <i class="fas fa-chevron-down transform transition-transform" id="icon-trans1"></i>
+                </button>
+                <div id="trans1" class="accordion-content bg-white px-6">
+                    <p class="py-4 text-gray-700 leading-relaxed">
+                        筍輿來到，從北方走過山嶺，來到千步沙。這沙灘到達鎮海寺大約有千步，因此得名。海水沖刷，沙子呈現紫金色，陽光照射下像有光亮。這片沙灘是東洋大海的潮汐交界，不管潮水高低，海水總是噴濺起來。我仔細觀察，發現這些浪潮的節奏像是人類的呼吸，無論是白天還是夜晚，都保持平穩、緩慢，似乎是海洋的生命在這裡顯現。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Paragraph 2 -->
+        <section id="para2" class="mb-16 scroll-mt-24">
+            <div class="flex items-center mb-4">
+                <span class="bg-[#5d4037] text-white px-3 py-1 rounded text-sm mr-3">第二段</span>
+                <h2 class="text-2xl font-bold text-gray-800 font-serif">風水視角：前後寺之別</h2>
+            </div>
+
+            <div class="original-text-box mb-6">
+                <p class="text-xl leading-loose classic-text">
+                    五里至鎮海寺，是為後寺。壁宇洪麗，不減補陀（普陀），而香火荒涼，不及前寺十分之一。蓋前寺自登岸至寺門，有<span class="interactive-word" data-meaning="市中的商店；亦指商店雲集之地。" data-pron="ㄕˋ ㄔㄢˊ">市廛</span>盧舍，近海而實不見海，猶之泰山元君殿，在山而實不見山，<span class="interactive-word" data-meaning="舊時以相度地形吉凶，為人選擇宅基、墓地為業者。也稱堪輿家或風水師。" data-pron="">形家</span>謂之納氣藏風，遂與城市無別。若後寺，則入門見山，出門見海，寬敞<span class="interactive-word" data-meaning="開拓滌蕩。" data-pron="">開滌</span>，<span class="interactive-word" data-meaning="受日月引力以及與地球互動形成的離心作用，地表海水發生週期性升降的現象。" data-pron="">潮汐</span><span class="interactive-word" data-meaning="山中蒸騰的雲氣。" data-pron="">煙嵐</span>，一目了曉，地氣於此未免單薄矣。
+                </p>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="bg-white rounded-lg shadow overflow-hidden mb-6">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-[#8c7b75] text-white">
+                            <th class="p-4 border-r border-[#7a6b66]">特徵</th>
+                            <th class="p-4 border-r border-[#7a6b66]">前寺 (普陀寺)</th>
+                            <th class="p-4">後寺 (鎮海寺)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-700">
+                        <tr class="border-b">
+                            <td class="p-4 font-bold bg-gray-50">景觀</td>
+                            <td class="p-4 border-r">近海而不見海 (似城市)</td>
+                            <td class="p-4">入門見山，出門見海 (一目了曉)</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="p-4 font-bold bg-gray-50">風水 (形家)</td>
+                            <td class="p-4 border-r">納氣藏風</td>
+                            <td class="p-4">地氣單薄</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-bold bg-gray-50">人氣</td>
+                            <td class="p-4 border-r text-red-600 font-bold">香火鼎盛</td>
+                            <td class="p-4 text-blue-600">香火荒涼 (不及前寺十分之一)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="border border-gray-300 rounded-lg overflow-hidden">
+                <button class="w-full bg-gray-100 p-4 text-left font-bold flex justify-between items-center hover:bg-gray-200 transition" onclick="toggleAccordion('trans2')">
+                    <span><i class="fas fa-language mr-2 text-[#5d4037]"></i>白話語譯</span>
+                    <i class="fas fa-chevron-down transform transition-transform" id="icon-trans2"></i>
+                </button>
+                <div id="trans2" class="accordion-content bg-white px-6">
+                    <p class="py-4 text-gray-700 leading-relaxed">
+                        再走了五里後就到了鎮海寺，是普陀山的後寺。這座寺廟的建築很宏偉，但香火卻很冷清，遠不及前面那座寺廟的十分之一。前寺從岸邊走到寺門的路上有市集和茅屋，雖然靠近海邊，但卻看不到海景，就像泰山的元君殿一樣，明明在山上卻看不見山，這樣的設計被風水師認為是吸納氣息、藏風的方式，因此與城市的建築沒太大區別。而後寺一進門就能看到山，出門則是海，視野開闊，潮汐與煙霧一覽無遺，但也因此地氣比較單薄，沒有那麼濃厚的氣息。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Paragraph 3 -->
+        <section id="para3" class="mb-16 scroll-mt-24">
+            <div class="flex items-center mb-4">
+                <span class="bg-[#5d4037] text-white px-3 py-1 rounded text-sm mr-3">第三段</span>
+                <h2 class="text-2xl font-bold text-gray-800 font-serif">饑飽嶺：慈悲與殺戮</h2>
+            </div>
+
+            <div class="original-text-box mb-6">
+                <p class="text-xl leading-loose classic-text">
+                    過饑飽嶺，緣山皆靜室。嶺上見釣船千艘，<span class="interactive-word" data-meaning="像魚鱗般緊密排列。" data-pron="">鱗次</span>而列，帶魚之利，奔走萬人，大肆殺戮。可恨者，嶺以下礁石岩穴，無不盡被魚腥。清淨法海，乃容其殺生害命如<span class="interactive-word" data-meaning="印度恆河的沙多到不可計數。形容數量極多。" data-pron="">恆河沙</span>等，輪迴報應之說，在佛地又復不靈，奈何！
+                </p>
+            </div>
+
+            <!-- Analysis Box -->
+            <div class="bg-red-50 border-l-4 border-red-400 p-4 mb-6">
+                <h4 class="font-bold text-red-800 mb-2">深度解讀：張岱的無奈</h4>
+                <p class="text-gray-700 text-sm">
+                    此段為全篇情感最強烈之處。張岱目睹佛國聖地竟充滿血腥殺戮，產生了巨大的心理衝擊。
+                    <br>
+                    <strong>矛盾點：</strong> 觀音慈悲應驗之地 vs 漁民大肆殺生。
+                    <br>
+                    <strong>結論：</strong> 「輪迴報應之說，在佛地又復不靈」，表達了知識份子在現實利益與宗教理想衝突下的無力感與懷疑。
+                </p>
+            </div>
+
+            <div class="border border-gray-300 rounded-lg overflow-hidden">
+                <button class="w-full bg-gray-100 p-4 text-left font-bold flex justify-between items-center hover:bg-gray-200 transition" onclick="toggleAccordion('trans3')">
+                    <span><i class="fas fa-language mr-2 text-[#5d4037]"></i>白話語譯</span>
+                    <i class="fas fa-chevron-down transform transition-transform" id="icon-trans3"></i>
+                </button>
+                <div id="trans3" class="accordion-content bg-white px-6">
+                    <p class="py-4 text-gray-700 leading-relaxed">
+                        過了饑飽嶺，走在山間的小路上，四周都是安靜的居所。山上可見到成千上萬艘釣魚的船，排列得像鱗片一樣。漁民們為了捕魚之利，日夜奔走，進行大量的捕殺。讓人痛心的是，山下的礁石和岩洞，無一不被魚腥味所侵蝕。即使是在佛教聖地，這樣的殺生行為依然存在，這與佛教所說的因果報應不符，這到底該怎麼辦？
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Paragraph 4 -->
+        <section id="para4" class="mb-16 scroll-mt-24">
+            <div class="flex items-center mb-4">
+                <span class="bg-[#5d4037] text-white px-3 py-1 rounded text-sm mr-3">第四段</span>
+                <h2 class="text-2xl font-bold text-gray-800 font-serif">梵音洞：心隨意轉</h2>
+            </div>
+
+            <div class="original-text-box mb-6">
+                <p class="text-xl leading-loose classic-text">
+                    去後寺又十里，至梵音洞。洞似潮音而狹，石窟中穿<span class="interactive-word" data-meaning="形容小而曲折的路。" data-pron="">羊腸</span>而下，上懸<span class="interactive-word" data-meaning="大繩索。" data-pron="ㄍㄥ ㄙㄨㄛˇ">絙索</span>，磨胸曻石，身如<span class="interactive-word" data-meaning="壁虎。" data-pron="">守宮</span>。至洞前，橫互石橋，望洞中黝黑。人摩眼日光下<span class="interactive-word" data-meaning="仔細、詳細。" data-pron="">諦</span>視之，見洞中蓬勃有煙氣。從明視暗，見石跡蘚斑，隨人意想所至，便成形相，或見菩薩，或見鬼王，或見神道，所言種種，讚歎而已。
+                </p>
+            </div>
+
+            <div class="flex gap-4 mb-6">
+                <div class="flex-1 bg-gray-100 p-4 rounded text-center">
+                    <i class="fas fa-eye text-3xl text-gray-400 mb-2"></i>
+                    <p class="text-sm font-bold">視覺錯覺 (Pareidolia)</p>
+                    <p class="text-xs text-gray-600">苔蘚形狀隨人幻想：菩薩、鬼王、神道</p>
+                </div>
+                <div class="flex-1 bg-gray-100 p-4 rounded text-center">
+                    <i class="fas fa-spider text-3xl text-gray-400 mb-2"></i>
+                    <p class="text-sm font-bold">身如守宮</p>
+                    <p class="text-xs text-gray-600">形容路窄，人如壁虎貼牆而行</p>
+                </div>
+            </div>
+
+            <div class="border border-gray-300 rounded-lg overflow-hidden">
+                <button class="w-full bg-gray-100 p-4 text-left font-bold flex justify-between items-center hover:bg-gray-200 transition" onclick="toggleAccordion('trans4')">
+                    <span><i class="fas fa-language mr-2 text-[#5d4037]"></i>白話語譯</span>
+                    <i class="fas fa-chevron-down transform transition-transform" id="icon-trans4"></i>
+                </button>
+                <div id="trans4" class="accordion-content bg-white px-6">
+                    <p class="py-4 text-gray-700 leading-relaxed">
+                        從後寺再走十里，來到了梵音洞。這個洞看起來像是潮音的回聲，狹窄而幽深。石窟裡的通道彎曲得像羊腸小道，上面懸著繩索，過去時要小心磨到胸部（形容路窄難行），身體像壁虎一樣貼著岩壁。到了洞前，有一座橫跨的石橋，遠遠看去洞內一片昏暗，眼睛不適應光線，仔細一看，洞中卻彷彿有煙霧升起。從明亮到黑暗，石壁上的痕跡與青苔模糊不清，隨著你的想像，彷彿能看到菩薩、鬼王，或是神靈的形象，隨意想像便可呈現各種形狀，讓人讚嘆不已。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Paragraph 5 -->
+        <section id="para5" class="mb-16 scroll-mt-24">
+            <div class="flex items-center mb-4">
+                <span class="bg-[#5d4037] text-white px-3 py-1 rounded text-sm mr-3">第五段</span>
+                <h2 class="text-2xl font-bold text-gray-800 font-serif">東望諸島：地理奇觀</h2>
+            </div>
+
+            <div class="original-text-box mb-6">
+                <p class="text-xl leading-loose classic-text">
+                    山上東望，<span class="interactive-word" data-meaning="深邃的樣子。" data-pron="ㄧㄠˇ ㄧㄠˇ">窅窅</span>無際，<span class="interactive-word" data-meaning="古代朝鮮半島南部的三個小部落，分別是馬韓、辰韓、弁韓，合稱三韓。" data-pron="">三韓</span>、日本、<span class="interactive-word" data-meaning="中國神話中的靈地之一，傳說在極東的大海上；一說指美洲、日本。" data-pron="">扶桑</span>諸島，<span class="interactive-word" data-meaning="喻青山。" data-pron="">青螺</span>一抹，<span class="interactive-word" data-meaning="深遠的樣子。" data-pron="ㄧㄠˇ ㄞˇ">杳靄</span>蒼茫。遠近諸山，大者如拳，小者如栗，低而平者如眉。向皆土山<span class="interactive-word" data-meaning="即小丘；一說蓓蕾，指含苞未放的花朵。" data-pron="ㄅㄟˋ ㄌㄟˇ">碚礌</span>，風濤吞<span class="interactive-word" data-meaning="侵蝕。" data-pron="ㄋㄧㄝˋ">齧</span>之，非<span class="interactive-word" data-meaning="石胎瓷，介於陶和瓷之間的一類陶瓷器，稱為炻，也稱為半瓷。" data-pron="">石胎</span>不能存活，<span class="interactive-word" data-meaning="如柱礎如門限。" data-pron="">如礎如限</span>，特其趾耳。
+                </p>
+            </div>
+
+            <!-- Visualization of Metaphors -->
+            <div class="grid grid-cols-3 gap-4 mb-6 text-center text-sm text-gray-600">
+                <div class="bg-white p-3 shadow-sm rounded border">
+                    <div class="text-2xl mb-1">✊</div>
+                    大者如拳
+                </div>
+                <div class="bg-white p-3 shadow-sm rounded border">
+                    <div class="text-2xl mb-1">🌰</div>
+                    小者如栗
+                </div>
+                <div class="bg-white p-3 shadow-sm rounded border">
+                    <div class="text-2xl mb-1">〰️</div>
+                    低平者如眉
+                </div>
+            </div>
+
+            <div class="border border-gray-300 rounded-lg overflow-hidden">
+                <button class="w-full bg-gray-100 p-4 text-left font-bold flex justify-between items-center hover:bg-gray-200 transition" onclick="toggleAccordion('trans5')">
+                    <span><i class="fas fa-language mr-2 text-[#5d4037]"></i>白話語譯</span>
+                    <i class="fas fa-chevron-down transform transition-transform" id="icon-trans5"></i>
+                </button>
+                <div id="trans5" class="accordion-content bg-white px-6">
+                    <p class="py-4 text-gray-700 leading-relaxed">
+                        站在山頂向東望去，遠方深邃無際，看到三韓、日本和扶桑等島嶼，遠處如同一抹青色的螺殼，煙霧瀰漫，模糊不清。四周的大山像拳頭一樣大，小山則像栗子，低平的山像眉毛一樣。這些原本都是土山和小丘，經歷風浪的吞噬侵蝕，只有岩石堅硬如同石胎的部分才能夠存活下來，山脈如同柱礎或門檻，其實只是山腳罷了。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analysis & Context -->
+        <section id="analysis" class="mb-16 scroll-mt-24">
+            <h2 class="text-3xl font-bold text-[#5d4037] mb-6 font-serif border-b pb-2">綜合解析：地理與人文的三重對話</h2>
+            
+            <div class="grid gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center"><i class="fas fa-map-marked-alt text-[#8c7b75] mr-2"></i> 1. 地理位置與興衰（前後寺）</h3>
+                    <p class="text-gray-700">
+                        張岱透過對比「前寺」與「後寺」的風水，揭示了地理環境對人文活動（寺廟香火）的直接影響。藏風納氣者雖似城市般擁擠，卻香火鼎盛；開闊見山海者雖景觀絕佳，卻地氣單薄。
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center"><i class="fas fa-balance-scale text-[#8c7b75] mr-2"></i> 2. 景觀與道德判斷（饑飽嶺）</h3>
+                    <p class="text-gray-700">
+                        在饑飽嶺，地理景觀（釣船鱗次）與人類活動（殺生）產生劇烈衝突。張岱的道德判斷在此介入，對「佛地殺生」提出強烈質疑，顯示了地理書寫背後的人文關懷。
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center"><i class="fas fa-brain text-[#8c7b75] mr-2"></i> 3. 環境與感官想像（梵音洞）</h3>
+                    <p class="text-gray-700">
+                        梵音洞一段展現了地理環境如何與人類的感官（視覺、聽覺）及想像互動。環境的幽暗與光影變化，在觀察者的心理作用下，轉化為宗教性的幻象（見菩薩、鬼王）。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="context" class="mb-24 scroll-mt-24">
+            <h2 class="text-3xl font-bold text-[#5d4037] mb-6 font-serif border-b pb-2">文學背景與補充</h2>
+            
+            <div class="space-y-6">
+                <!-- Literary Lineage -->
+                <div class="bg-[#f5f5f5] p-6 rounded border-l-4 border-gray-500">
+                    <h3 class="text-lg font-bold text-gray-800 mb-3">張岱的文學系譜</h3>
+                    <p class="italic text-gray-600 mb-3">
+                        「古人記山水手，太上酈道元，其次柳子厚，近時則袁中郎。」 —— 張岱〈跋寓山注〉
+                    </p>
+                    <ul class="list-disc list-inside text-sm text-gray-700 space-y-1 ml-4">
+                        <li><strong>酈道元：</strong>《水經注》，寫實精確。</li>
+                        <li><strong>柳宗元：</strong>〈永州八記〉，借景抒情，身世之感。</li>
+                        <li><strong>袁宏道（袁中郎）：</strong>公安派代表，主張「獨抒性靈，不拘格套」。</li>
+                    </ul>
+                </div>
+
+                <!-- Features of Chinese Travel Writing -->
+                <div class="bg-[#fcf8f2] p-6 rounded border border-[#e0dcd0]">
+                    <h3 class="text-lg font-bold text-[#8c7b75] mb-3">中國遊記的三大特色</h3>
+                    <div class="grid md:grid-cols-3 gap-4 text-center">
+                        <div class="bg-white p-4 rounded shadow-sm">
+                            <i class="fas fa-share-alt text-2xl text-gray-400 mb-2"></i>
+                            <h4 class="font-bold mb-1">分享美景</h4>
+                            <p class="text-xs text-gray-600">發現美景，不願私有，欲分享給大家。</p>
+                        </div>
+                        <div class="bg-white p-4 rounded shadow-sm">
+                            <i class="fas fa-heart text-2xl text-gray-400 mb-2"></i>
+                            <h4 class="font-bold mb-1">情景交融</h4>
+                            <p class="text-xs text-gray-600">將情感與山水相融，景語即情語。</p>
+                        </div>
+                        <div class="bg-white p-4 rounded shadow-sm">
+                            <i class="fas fa-user-friends text-2xl text-gray-400 mb-2"></i>
+                            <h4 class="font-bold mb-1">人文關懷</h4>
+                            <p class="text-xs text-gray-600">將對世人、社會的關懷賦予山水景色之中。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <h4 class="font-bold text-gray-700 mb-4">延伸閱讀</h4>
+                <div class="flex justify-center gap-4">
+                    <a href="https://youtu.be/NIC2WZ1qILI" target="_blank" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition"><i class="fab fa-youtube mr-2"></i>海志解讀節目</a>
+                    <a href="https://youtu.be/FmB8v7R5YzU" target="_blank" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition"><i class="fab fa-youtube mr-2"></i>海志文案短片</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Word Definition Modal (Hidden by default) -->
+    <div id="word-modal" class="modal-overlay fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-xl max-w-sm w-full p-6 relative transform transition-all scale-95" id="modal-content">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            <h3 id="modal-word" class="text-3xl font-serif text-[#5d4037] mb-2 font-bold"></h3>
+            <p id="modal-pron" class="text-sm text-gray-500 mb-4 font-mono"></p>
+            <div class="h-px bg-gray-200 w-full mb-4"></div>
+            <p id="modal-meaning" class="text-gray-700 text-lg leading-relaxed"></p>
+        </div>
+    </div>
+
+    <!-- JavaScript logic -->
+    <script>
+        // Toggle Accordion (Translation)
+        function toggleAccordion(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                icon.classList.remove('rotate-180');
+            } else {
+                content.classList.add('open');
+                icon.classList.add('rotate-180');
+            }
+        }
+
+        // Modal Logic
+        const modal = document.getElementById('word-modal');
+        const modalContent = document.getElementById('modal-content');
+        const modalWord = document.getElementById('modal-word');
+        const modalPron = document.getElementById('modal-pron');
+        const modalMeaning = document.getElementById('modal-meaning');
+
+        // Add event listeners to all interactive words
+        document.querySelectorAll('.interactive-word').forEach(word => {
+            word.addEventListener('click', function() {
+                const text = this.innerText;
+                const meaning = this.getAttribute('data-meaning');
+                const pron = this.getAttribute('data-pron');
+
+                modalWord.innerText = text;
+                modalPron.innerText = pron ? `[ ${pron} ]` : '';
+                modalMeaning.innerText = meaning;
+
+                modal.classList.add('open');
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            });
+        });
+
+        function closeModal() {
+            modal.classList.remove('open');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+        }
+
+        // Close modal when clicking outside
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('menu-btn');
+        const sidebar = document.getElementById('sidebar');
+        let isMenuOpen = false;
+
+        menuBtn.addEventListener('click', () => {
+            if (!isMenuOpen) {
+                sidebar.classList.remove('-translate-x-full');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+            }
+            isMenuOpen = !isMenuOpen;
+        });
+
+        // Close sidebar on link click (mobile)
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 768) {
+                    sidebar.classList.add('-translate-x-full');
+                    isMenuOpen = false;
+                }
+            });
+        });
+
+        // Scroll Spy (Highlight active section in sidebar)
+        const sections = document.querySelectorAll('section');
+        const navLi = document.querySelectorAll('.sidebar-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLi.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href').includes(current)) {
+                    a.classList.add('active');
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
